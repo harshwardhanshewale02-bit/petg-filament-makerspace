@@ -16,6 +16,7 @@
       --primary-glow: rgba(56, 189, 248, 0.25);
       --accent: #10b981;
       --amber: #f59e0b;
+      --rose: #f43f5e;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --header-bg: #0a0f1d;
@@ -39,20 +40,22 @@
 
     /* Print and Control Bar */
     .top-actions {
-      max-width: 1600px;
+      max-width: 1650px;
       width: 100%;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       margin-bottom: 16px;
       padding: 12px 20px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
     }
     .top-actions .info {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
     }
     .top-actions .info strong {
@@ -60,20 +63,22 @@
     }
     .btn-group {
       display: flex;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
+      gap: 6px;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       transition: all 0.2s ease;
       border: 1px solid transparent;
+      white-space: nowrap;
     }
     .btn-primary {
       background: var(--primary);
@@ -89,12 +94,13 @@
       border-color: rgba(255, 255, 255, 0.15);
     }
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--primary);
     }
 
-    /* Poster Container (Ratio: 48" x 36" = 4:3) */
+    /* Poster Container (Ratio: 48" x 36" = 4:3 landscape) */
     .poster-canvas {
-      max-width: 1600px;
+      max-width: 1650px;
       width: 100%;
       background: #0d1322;
       border: 2px solid rgba(56, 189, 248, 0.3);
@@ -122,7 +128,7 @@
     .header-branding {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
     .uni-logo {
       height: 72px;
@@ -187,7 +193,7 @@
     /* Guide & Team Row */
     .people-row {
       display: grid;
-      grid-template-columns: 1.1fr 1fr 1fr 1fr 1fr;
+      grid-template-columns: 1.15fr 1fr 1fr 1fr 1fr;
       gap: 12px;
       background: rgba(0, 0, 0, 0.35);
       padding: 12px;
@@ -211,7 +217,8 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      object-fit: cover;
+      -o-object-fit: cover;
+         object-fit: cover;
       border: 2px solid var(--primary);
       flex-shrink: 0;
     }
@@ -283,7 +290,7 @@
       border-radius: 4px;
     }
     .card-head h2 {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #ffffff;
       letter-spacing: 0.5px;
@@ -291,7 +298,7 @@
     }
     .card-content {
       padding: 14px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #cbd5e1;
       display: flex;
       flex-direction: column;
@@ -301,6 +308,38 @@
     .card-content strong {
       color: #ffffff;
       font-weight: 700;
+    }
+
+    /* Resource Category Banner */
+    .category-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .category-tag.green {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: var(--accent);
+    }
+    .category-tag.amber {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--amber);
+    }
+    .category-tag.rose {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.3);
+      color: var(--rose);
     }
 
     .item-block {
@@ -314,13 +353,13 @@
       border-left-color: var(--amber);
     }
     .item-block h4 {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #e2e8f0;
       margin-bottom: 2px;
     }
     .item-block p {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
@@ -330,25 +369,48 @@
       border-radius: 6px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       background: #000000;
+      position: relative;
     }
     .card-image-box img {
       width: 100%;
-      height: auto;
+      height: 180px;
       display: block;
-      object-fit: cover;
+      -o-object-fit: cover;
+         object-fit: cover;
+    }
+    .card-image-box.tall img {
+      height: 200px;
+    }
+    .card-image-box.dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: transparent;
+      border: none;
+    }
+    .card-image-box.dual img {
+      height: 120px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+    }
+    .image-caption {
+      font-size: 10px;
+      color: #94a3b8;
+      font-style: italic;
+      margin-top: -2px;
     }
 
     /* Data Table */
     .spec-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11px;
+      font-size: 10.5px;
       margin-top: 4px;
     }
     .spec-table th, .spec-table td {
-      padding: 6px 8px;
+      padding: 5px 6px;
       text-align: left;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -356,7 +418,7 @@
       background: #0f172a;
       color: var(--primary);
       font-weight: 700;
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
     }
     .spec-table td.highlight {
@@ -367,30 +429,30 @@
     /* QR Code and Reference Block */
     .qr-container {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
       background: rgba(15, 23, 42, 0.6);
-      padding: 10px;
+      padding: 8px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.06);
     }
     .qr-img {
-      width: 80px;
-      height: 80px;
+      width: 72px;
+      height: 72px;
       background: #ffffff;
-      padding: 4px;
+      padding: 3px;
       border-radius: 6px;
       flex-shrink: 0;
     }
     .qr-details h5 {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--primary);
       margin-bottom: 2px;
     }
     .qr-details a {
       color: #94a3b8;
-      font-size: 10.5px;
+      font-size: 10px;
       word-break: break-all;
       text-decoration: none;
     }
@@ -399,9 +461,9 @@
       text-decoration: underline;
     }
     .qr-details .note {
-      font-size: 9.5px;
+      font-size: 9px;
       color: #64748b;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     /* Print Setup for A1 / A0 flex print */
@@ -432,12 +494,14 @@
   <!-- Top Action Bar (Hidden on print) -->
   <div class="top-actions">
     <div class="info">
-      <strong>Makerspace Group 10 · Official Project Poster</strong> · Ready for A1/A0 flex printing & digital exhibition.
+      <strong>Makerspace Group 10 · Official Project Poster</strong> · Conforms to 4 Key Photo Specifications & Tinkerers’ Lab Standards.
     </div>
     <div class="btn-group">
       <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
-      <a class="btn btn-secondary" href="../makerspace_group10_project_poster.pptx" download>📥 Download .PPTX Poster</a>
-      <a class="btn btn-secondary" href="index.html">🌐 Open Project Website</a>
+      <a class="btn btn-secondary" href="makerspace_group10_project_poster.pdf" download>📄 Vector PDF Poster</a>
+      <a class="btn btn-secondary" href="makerspace_group10_project_poster.png" download>🖼️ 4K Poster PNG</a>
+      <a class="btn btn-secondary" href="makerspace_group10_project_poster.pptx" download>📊 PowerPoint PPTX</a>
+      <a class="btn btn-secondary" href="index.html">🌐 Open 3D Website</a>
     </div>
   </div>
 
@@ -448,10 +512,10 @@
     <header class="poster-header">
       <div class="header-top">
         <div class="header-branding">
-          <img src="images/poster/university-logo.png" alt="Sanjivani University Logo" class="uni-logo">
+          <img src="./assets/university-logo-DVWp5hzD.png" alt="Sanjivani University Logo" class="uni-logo">
           <div class="uni-titles">
             <h3>Sanjivani University, Kopargaon</h3>
-            <p>School of Engineering & Technology · Department of Mechanical Engineering · Makerspace Innovation Lab</p>
+            <p>School of Engineering & Technology · Department of Mechanical Engineering · Tinkerers’ Lab (Maker Bhavan Foundation)</p>
           </div>
         </div>
         <div class="group-badge">
@@ -469,16 +533,16 @@
       <div class="people-row">
         <!-- Guide -->
         <div class="person-card guide-card">
-          <img src="images/poster/guide.jpg" alt="Dr. Kiran Wakchaure Sir" class="person-avatar">
+          <img src="./assets/guide-Bfya70Wz.jpg" alt="Dr. Kiran Wakchaure Sir" class="person-avatar">
           <div class="person-info">
             <div class="person-role-tag">Project Guide</div>
             <div class="person-name">Dr. Kiran Wakchaure Sir</div>
-            <div class="person-prn">Dept. of Mechanical Engg</div>
+            <div class="person-prn">Director – Projects</div>
           </div>
         </div>
         <!-- Member 1: Harshwardhan Shewale -->
         <div class="person-card">
-          <img src="images/poster/member1.jpg" alt="Harshwardhan Shewale" class="person-avatar">
+          <img src="./assets/member1-CIYKGmTw.jpg" alt="Harshwardhan Shewale" class="person-avatar">
           <div class="person-info">
             <div class="person-role-tag">Team Lead / CAD</div>
             <div class="person-name">Harshwardhan Shewale</div>
@@ -487,7 +551,7 @@
         </div>
         <!-- Member 2: Shraddha Chavanke -->
         <div class="person-card">
-          <img src="images/poster/member2.jpg" alt="Shraddha Chavanke" class="person-avatar">
+          <img src="./assets/member2-BNkOv7WZ.jpg" alt="Shraddha Chavanke" class="person-avatar">
           <div class="person-info">
             <div class="person-role-tag">Documentation & PPT</div>
             <div class="person-name">Shraddha Chavanke</div>
@@ -496,7 +560,7 @@
         </div>
         <!-- Member 3: Yugant Pawar -->
         <div class="person-card">
-          <img src="images/poster/member3.jpg" alt="Yugant Pawar" class="person-avatar">
+          <img src="./assets/member3-BHb07DQp.jpg" alt="Yugant Pawar" class="person-avatar">
           <div class="person-info">
             <div class="person-role-tag">Assembly & Testing</div>
             <div class="person-name">Yugant Pawar</div>
@@ -505,7 +569,7 @@
         </div>
         <!-- Member 4: Prem Gangurde -->
         <div class="person-card">
-          <img src="images/poster/member4.jpg" alt="Prem Gangurde" class="person-avatar">
+          <img src="./assets/member4-CAnnDRrc.jpg" alt="Prem Gangurde" class="person-avatar">
           <div class="person-info">
             <div class="person-role-tag">Fabrication & Hardware</div>
             <div class="person-name">Prem Gangurde</div>
@@ -585,7 +649,7 @@
             </div>
             <div class="item-block">
               <h4>PET vs. PETG Glycol Modification</h4>
-              <p>PETG incorporates CHDM glycol to inhibit crystallization. Pure bottle PET is semi-crystalline; it forms at 250°C and requires pre-drying (<0.02% moisture) to prevent hydrolytic degradation.</p>
+              <p>PETG incorporates CHDM glycol to inhibit crystallization. Pure bottle PET is semi-crystalline; it forms at 250°C and requires pre-drying (&lt;0.02% moisture) to prevent hydrolytic degradation.</p>
             </div>
             <div class="item-block green">
               <h4>Thermal Resistance ($T_g$)</h4>
@@ -595,7 +659,7 @@
         </section>
       </div>
 
-      <!-- COLUMN 2: Process, Methodology & CAD -->
+      <!-- COLUMN 2: Process, Working Prototype & SolidWorks CAD -->
       <div class="col">
         <!-- 4. Working Principle & Pipeline -->
         <section class="section-card">
@@ -627,71 +691,98 @@
           </div>
         </section>
 
-        <!-- 5. SolidWorks 3D Digital Twin -->
+        <!-- 5. Category 1: Working Prototype in Action -->
         <section class="section-card">
           <div class="card-head">
             <span class="num-badge">05</span>
-            <h2>SolidWorks 3D Digital Twin</h2>
+            <h2>1. Working Prototype in Action</h2>
           </div>
           <div class="card-content">
-            <div class="card-image-box">
-              <img src="images/poster/cad-cropped.png" alt="SolidWorks 3D CAD Assembly Digital Twin">
+            <div class="category-tag green">
+              <span>●</span> Category 1: Finished Prototype at Tinkerers' Lab
             </div>
-            <div class="item-block">
-              <h4>Assembly Digital Twin (<code>makerspace_A.SLDASM</code>)</h4>
-              <p>Complete assembly modeled in SolidWorks with 8 modular subsystems comprising 47,944 facets across a 486 × 177 × 418 mm frame.</p>
+            <div class="card-image-box tall">
+              <img src="./assets/prototype2-LRc8Hd1f.jpg" alt="Working Prototype in Action at Sanjivani Tinkerers' Lab">
             </div>
+            <div class="image-caption">Finished desktop recycling workstation operational at Sanjivani University Tinkerers’ Lab.</div>
             <div class="item-block green">
-              <h4>Key Mechanical Features</h4>
-              <p>• Dual-bearing slitter with micro-height adjuster.<br>
-              • Phenolic thermal isolation barrier decoupling 260°C hotend from wooden base.<br>
-              • Geared NEMA17 puller with knurled dual-drive gears.</p>
+              <h4>Integrated Functional Hardware</h4>
+              <p>Complete benchtop unit in action: shows active bottle strip feeder, brass heating block at 250°C, and NEMA17 puller drawing continuous 1.75 mm recycled filament.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Category 2: SolidWorks 3D Digital Twin Assembly -->
+        <section class="section-card">
+          <div class="card-head">
+            <span class="num-badge">06</span>
+            <h2>2. SolidWorks 3D CAD Model</h2>
+          </div>
+          <div class="card-content">
+            <div class="category-tag">
+              <span>●</span> Category 2: Complete 3D Assembly Model
+            </div>
+            <div class="card-image-box">
+              <img src="./assets/cad-cropped-B1ze-h0r.png" alt="SolidWorks 3D CAD Assembly Digital Twin">
+            </div>
+            <div class="image-caption">Master Assembly (<code>makerspace_A.SLDASM</code>) designed in SolidWorks.</div>
+            <div class="item-block">
+              <h4>Parametric Digital Twin Architecture</h4>
+              <p>Engineered with 8 modular subsystems comprising 47,944 facets across a 486 × 177 × 418 mm frame, featuring modular mounting for slitter, heater, and puller.</p>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- COLUMN 3: Hardware Implementation & Electronics -->
+      <!-- COLUMN 3: 3D Printing / Components & Electronics / Testing -->
       <div class="col">
-        <!-- 6. Physical Prototype -->
+        <!-- 7. Category 3: 3D Printing & Component Fabrication -->
         <section class="section-card">
           <div class="card-head">
-            <span class="num-badge">06</span>
-            <h2>Hardware Prototype Assembly</h2>
+            <span class="num-badge">07</span>
+            <h2>3. 3D Printing & Components</h2>
           </div>
           <div class="card-content">
-            <div class="card-image-box">
-              <img src="images/poster/hardware-sideview.jpg" alt="Physical Hardware Prototype Setup">
+            <div class="category-tag amber">
+              <span>●</span> Category 3: 3D-Printed Parts & Engineering Drawings
+            </div>
+            <div class="card-image-box dual">
+              <img src="./assets/cad-plugge-cropped-nDQYR35P.png" alt="SolidWorks Drawing of 3D Printed Power Socket Enclosure">
+              <img src="./assets/cad-nozzle-cropped-DgGnf9pz.png" alt="SolidWorks Drawing of Pultrusion Nozzle Block">
+            </div>
+            <div class="image-caption">Left: 3D-printed power socket enclosure (<code>plugge - Sheet1</code>). Right: Brass pultrusion nozzle (<code>nozzel - Sheet1</code>).</div>
+            <div class="item-block amber">
+              <h4>Rapid Prototyping & Custom Tooling</h4>
+              <p>Custom power inlet bracket, puller spool hubs, and electronic housings were 3D-printed in PETG at 0.2 mm layer height for high thermal and structural rigidity.</p>
             </div>
             <div class="item-block">
-              <h4>Integrated Benchtop Workstation</h4>
-              <p>CNC-machined rigid wood baseboard integrates power distribution, control motherboard, LCD panel, and extrusion stage into dedicated, safe zones.</p>
-            </div>
-            <div class="item-block green">
-              <h4>Real-Time Telemetry Interface</h4>
-              <p>Front panel houses 12864 Graphical LCD display with rotary encoder showing live hotend temperature, setpoint, traction RPM, and runtime.</p>
+              <h4>Nozzle Geometry</h4>
+              <p>Conical 60° lead-in chamfer with 1.75 mm calibrated exit aperture ensures smooth plastic folding without clogging.</p>
             </div>
           </div>
         </section>
 
-        <!-- 7. Electrical Circuits & Control -->
+        <!-- 8. Category 4: Optional (Electronics, Control & Testing Setup) -->
         <section class="section-card">
           <div class="card-head">
-            <span class="num-badge">07</span>
-            <h2>Circuits & PID Thermal Control</h2>
+            <span class="num-badge">08</span>
+            <h2>4. Electronics & Testing Setup</h2>
           </div>
           <div class="card-content">
-            <div class="item-block">
-              <h4>Power Architecture (24V 10A M-STAR SMPS)</h4>
-              <p>Industrial 240W switch-mode power supply enables rapid preheating (<3 mins to 250°C). AC input secured with fused IEC socket and illuminated safety switch.</p>
+            <div class="category-tag rose">
+              <span>●</span> Category 4: Power, Controller & PID Telemetry
+            </div>
+            <div class="card-image-box">
+              <img src="./assets/hardware-sideview-DRE889dr.jpg" alt="Physical Hardware Electronics and Power Wiring">
+            </div>
+            <div class="image-caption">Power distribution, RAMPS 1.4 controller, safety switch, and thermal circuitry.</div>
+            <div class="item-block rose">
+              <h4>24V 10A Switch-Mode Power Supply</h4>
+              <p>Industrial 240W M-STAR SMPS provides rapid hotend preheating (&lt;3 mins to 250°C) with illuminated safety rocker switch and fused AC input.</p>
             </div>
             <div class="item-block green">
-              <h4>Microcontroller & Drivers</h4>
-              <p>Arduino/RAMPS 1.4 executing Marlin-derived firmware with low-$R_{ds(on)}$ MOSFET for heater and A4988 microstepping driver with active cooling.</p>
-            </div>
-            <div class="item-block amber">
-              <h4>Closed-Loop PID Regulation</h4>
-              <p>Tuned PID algorithm sampled via NTC 100K 3950 thermistor maintains die temperature within <strong>±1.5°C</strong> of 250°C under cooling airflow.</p>
+              <h4>Closed-Loop PID Temperature Control</h4>
+              <p>RAMPS 1.4 / Marlin firmware executes tuned PID loops with NTC 100K thermistor, regulating die temperature within <strong>±1.5°C</strong> under active air quenching.</p>
             </div>
           </div>
         </section>
@@ -699,10 +790,10 @@
 
       <!-- COLUMN 4: Specifications, Sustainability, Results & QR Code -->
       <div class="col">
-        <!-- 8. Specifications & Benchmarks -->
+        <!-- 9. Specifications & Benchmarks -->
         <section class="section-card">
           <div class="card-head">
-            <span class="num-badge">08</span>
+            <span class="num-badge">09</span>
             <h2>Specifications & Benchmarks</h2>
           </div>
           <div class="card-content">
@@ -756,21 +847,21 @@
             </table>
             <div class="item-block green">
               <h4>Tolerance Analysis</h4>
-              <p>15-meter extrusion sampling yielded mean diameter 1.748 mm with $\sigma = 0.038\text{ mm}$ and circularity error <3.5%, meeting FDM tolerances.</p>
+              <p>15-meter continuous extrusion sampling yielded mean diameter 1.748 mm with $\sigma = 0.038\text{ mm}$ and circularity error &lt;3.5%, meeting standard FDM printer feeding requirements.</p>
             </div>
           </div>
         </section>
 
-        <!-- 9. Sustainability -->
+        <!-- 10. Sustainability -->
         <section class="section-card">
           <div class="card-head">
-            <span class="num-badge">09</span>
+            <span class="num-badge">10</span>
             <h2>Sustainability & SDGs</h2>
           </div>
           <div class="card-content">
             <div class="item-block">
               <h4>UN SDG 12 · Responsible Consumption</h4>
-              <p>Decentralized circular polymer recycling eliminating petroleum refining and shipping footprints.</p>
+              <p>Decentralized circular polymer recycling eliminating petroleum refining and global shipping footprints.</p>
             </div>
             <div class="item-block green">
               <h4>UN SDG 13 · Climate Action</h4>
@@ -783,31 +874,31 @@
           </div>
         </section>
 
-        <!-- 10. Conclusions -->
-        <section class="section-card">
-          <div class="card-head">
-            <span class="num-badge">10</span>
-            <h2>Conclusions & Future Work</h2>
-          </div>
-          <div class="card-content">
-            <p><strong>Outcome:</strong> Validated an affordable, open-hardware recycling pultruder delivering continuous, printer-ready 1.75 mm filament from discarded beverage bottles.</p>
-            <p><strong>Future Work:</strong> Integrate active laser micrometer closed-loop speed regulation and automated heated spool winding.</p>
-          </div>
-        </section>
-
-        <!-- 11. References & Live QR Code -->
+        <!-- 11. Conclusions -->
         <section class="section-card">
           <div class="card-head">
             <span class="num-badge">11</span>
+            <h2>Conclusions & Future Work</h2>
+          </div>
+          <div class="card-content">
+            <p><strong>Outcome:</strong> Successfully built and validated an open-hardware recycling pultruder delivering continuous, printer-ready 1.75 mm filament from discarded beverage bottles.</p>
+            <p><strong>Future Work:</strong> Integrate active optical laser micrometer closed-loop speed regulation and automated spool winding mechanism.</p>
+          </div>
+        </section>
+
+        <!-- 12. References & Live QR Code -->
+        <section class="section-card">
+          <div class="card-head">
+            <span class="num-badge">12</span>
             <h2>References & Live Portal</h2>
           </div>
           <div class="card-content">
             <div class="qr-container">
-              <img src="images/poster/website-qr.png" alt="Scan QR Code for Live Website" class="qr-img">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACWklEQVR4nO3aQW6rQAwGYEsscqw52nA0jsUCxYWxf2MaqQ/T191vIdJE/rqyPDMGkXp0Razj63pc8fsyjY9NWqS9SUiKZEWxrWe+vEa+HJnL+KFtntZISOqkj5q82FGKMjk00qw+SUh+QfyPcd/z97535pOQ/A+yd7xZ/N5RllaZJCS/IbnjzWNhPe6bV2OUpQUJSZkoAls4v0DOvmdBQlIkl7CaFN/CtdH9FvkxSEj+RXrU5Pjcm97R9/IWzg4LEy4SkiqxVVWwc1vPBbepH0j3TN3wy5uE5AnJa6sI/onVJDZvci1LEpKbROSswx5PB1CQqjgv4EAqJCRFcuarL6xdPawIPT+NcElISkRevm2bX2h3VplYWAMeMY2jKAlJiVhlvrwUY6QW3DJd5eWVhOQeORpd2rkpNm8dHS+2bRLLKwlJhVjrUyR3LLJRtFGNZyWTkPwxsUqWtCj7MXZLE5LIn/AAgoTkPkl9UmMc9/mWWuqcJCQlYtHj6LqmCUkMe8XHcS0mciQkt4klzNdRyVGfyGkxIYnllYSkRNRjxmP3KLyI5XNFJiG5T9Z0UrBRid0/Ol7TtCKTkNTJjOSjMhNZ0v5NsbySkNTIdYLh9RmHggkd0IrzTUJSIzl62sv1GHdgwNtISB6RjqJTnBeOwLhDcBpt6R0PEpIaiRMoeuCMe8uHULMkJI9I13OYJvEoCk8EDKp+n5CQkDwnsakbsWAv13AmJSF5TtLjpzlqEpfgZUgSkiqx6FGZVpMxUrMV1iKNO0hI7hJ806hPvYw72shsqQeSkPw1qccX3+7zbzaaGEEAAAAASUVORK5CYII=" alt="Scan QR Code for Live Website" class="qr-img">
               <div class="qr-details">
                 <h5>Scan for Live 3D Web Portal</h5>
                 <a href="https://harshwardhanshewale02-bit.github.io/petg-filament-makerspace/" target="_blank">harshwardhanshewale02-bit.github.io/petg-filament-makerspace</a>
-                <div class="note">Interactive SolidWorks 3D viewer, telemetry lab, and gallery.</div>
+                <div class="note">Interactive SolidWorks 3D viewer, telemetry lab, and poster gallery.</div>
               </div>
             </div>
           </div>
